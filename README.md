@@ -1,9 +1,3 @@
-<p align="center">
-  <img src="docs/preview/catalog.jpg" width="160" alt="Каталог">
-  <img src="docs/preview/anime.jpg" width="160" alt="Страница аниме">
-  <img src="docs/preview/player.jpg" width="450" alt="Встроенный плеер">
-</p>
-
 <h1 align="center">AnimeJoy Client</h1>
 
 <p align="center">
@@ -23,6 +17,10 @@
   <a href="https://alexlaletin.github.io/AnimeJoyClient/"><b>Открыть превью с описанием фич →</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/AlexLaletin/AnimeJoyClient/releases/latest"><b>Скачать последний APK →</b></a>
+</p>
+
+<p align="center">
+  <img src="docs/preview/hero.jpg" alt="AnimeJoy Client — каталог, страница аниме и встроенный плеер">
 </p>
 
 ---
