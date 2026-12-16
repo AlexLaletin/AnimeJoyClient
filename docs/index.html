@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnimeJoy Client — превью приложения</title>
+<style>
+  :root{
+    --pink:#FF2D95;
+    --pink-soft:rgba(255,45,149,.16);
+    --cyan:#00D4FF;
+    --bg:#07040d;
+    --bg2:#120a22;
+    --card:rgba(255,255,255,.055);
+    --card-strong:rgba(255,255,255,.085);
+    --border:rgba(255,255,255,.09);
+    --text:#F6F1FB;
+    --muted:#A99FBB;
+    --radius:22px;
+    --font:"Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--text);
+    background:
+      radial-gradient(900px 600px at 85% -5%, rgba(255,45,149,.24), transparent 60%),
+      radial-gradient(800px 620px at -5% 25%, rgba(0,212,255,.14), transparent 60%),
+      radial-gradient(900px 700px at 60% 105%, rgba(255,45,149,.14), transparent 60%),
+      linear-gradient(180deg, #0a0614 0%, #0d0819 40%, #150a26 100%);
+    background-color:#0a0614;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--cyan); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px}
+
+  /* top bar */
+  .top{
+    position:sticky; top:0; z-index:20;
+    backdrop-filter:blur(16px);
+    background:rgba(8,5,15,.72);
+    border-bottom:1px solid var(--border);
+  }
+  .top .wrap{display:flex; align-items:center; gap:18px; height:64px}
+  .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.2px; font-size:18px}
+  .logo{
+    width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
+    background:linear-gradient(135deg, var(--pink), #7a2bff 55%, var(--cyan));
+    box-shadow:0 0 22px rgba(255,45,149,.45);
+    font-weight:900; font-size:15px; color:#fff;
+  }
+  .brand small{font-weight:500; color:var(--muted); font-size:12px; margin-left:2px}
+  .top nav{margin-left:auto; display:flex; gap:22px; font-size:14px}
+  .top nav a{color:var(--muted)}
+  .top nav a:hover{color:var(--text); text-decoration:none}
+  .pill{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600;
+    border:1px solid var(--border); background:var(--card); color:var(--muted);
+  }
+  .pill.pink{color:#ffd3ea; border-color:rgba(255,45,149,.4); background:var(--pink-soft)}
+
+  /* hero */
+  .hero{padding:64px 0 40px}
+  .hero .wrap{display:grid; grid-template-columns:1.02fr .98fr; gap:44px; align-items:center}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--cyan);
+    border:1px solid rgba(0,212,255,.3); background:rgba(0,212,255,.07);
+    padding:6px 13px; border-radius:999px; font-weight:700;
+  }
+  h1{
+    font-size:clamp(34px, 4.3vw, 54px);
+    line-height:1.08; margin:20px 0 18px; letter-spacing:-1px; font-weight:800;
+  }
+  h1 .grad{
+    background:linear-gradient(90deg, var(--pink), #b06bff 50%, var(--cyan));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lead{color:#CFC5DF; font-size:17px; max-width:540px; margin:0 0 24px}
+  .chips{display:flex; flex-wrap:wrap; gap:9px; margin-bottom:28px}
+  .chip{
+    padding:7px 13px; border-radius:999px; font-size:13px; font-weight:600;
+    background:var(--card); border:1px solid var(--border); color:#E9DFF5;
+  }
+  .stats{display:flex; gap:14px; flex-wrap:wrap}
+  .stat{
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:12px 16px; min-width:112px;
+  }
+  .stat b{display:block; font-size:21px; font-weight:800; letter-spacing:-.3px}
+  .stat span{font-size:12px; color:var(--muted)}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px}
+  .cta{
+    display:inline-flex; align-items:center; padding:12px 20px; border-radius:999px;
+    font-size:14px; font-weight:700; color:#fff; text-decoration:none;
+    background:linear-gradient(135deg, var(--pink), #8a3cff);
+    box-shadow:0 10px 26px rgba(255,45,149,.35);
+  }
+  .cta:hover{text-decoration:none; filter:brightness(1.08)}
+  .cta.ghost{background:var(--card); border:1px solid var(--border); box-shadow:none; color:#E9DFF5}
+
+  /* collage */
+  .collage{position:relative; height:640px}
+  .phone{
+    background:#141020;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:30px;
+    padding:6px;
+    box-shadow:0 26px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.03) inset;
+  }
+  .phone img{display:block; width:100%; border-radius:24px}
+  .collage .p1{position:absolute; left:50%; top:0; width:262px; transform:translateX(-50%); z-index:3}
+  .collage .p2{position:absolute; left:-20px; top:34px; width:204px; transform:rotate(-8deg); z-index:1; opacity:.96}
+  .collage .p3{position:absolute; right:-20px; top:42px; width:204px; transform:rotate(8deg); z-index:2; opacity:.96}
+  .collage .land{
+    position:absolute; left:50%; bottom:-6px; transform:translateX(-50%) rotate(-1.5deg);
+    width:min(440px, 96%); z-index:4;
+    background:#141020; border:1px solid rgba(255,255,255,.14); border-radius:20px; padding:6px;
+    box-shadow:0 24px 50px rgba(0,0,0,.65);
+  }
+  .collage .land img{display:block; width:100%; border-radius:14px}
+  .glow{
+    position:absolute; inset:12% 10% 8% 10%; z-index:0; filter:blur(60px);
+    background:radial-gradient(circle at 30% 30%, rgba(255,45,149,.5), transparent 60%),
+               radial-gradient(circle at 75% 65%, rgba(0,212,255,.35), transparent 60%);
+    opacity:.55;
+  }
+
+  /* section headings */
+  section.block{padding:72px 0 12px}
+  .kicker{color:var(--pink); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:800}
+  h2{font-size:clamp(26px, 2.9vw, 38px); line-height:1.15; margin:10px 0 14px; letter-spacing:-.6px; font-weight:800}
+  .sub{color:var(--muted); font-size:16px; max-width:660px; margin:0}
+
+  /* feature rows */
+  .feature{
+    display:grid; grid-template-columns:1fr 1fr; gap:54px; align-items:center;
+    padding:56px 0; border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .feature:last-child{border-bottom:none}
+  .feature .copy h3{font-size:26px; margin:12px 0 12px; letter-spacing:-.4px; font-weight:800}
+  .feature .copy p{color:#CEC3DE; margin:0 0 18px; font-size:15.5px}
+  .tag{
+    display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    color:#ffb4d9; background:var(--pink-soft); border:1px solid rgba(255,45,149,.32);
+    padding:5px 11px; border-radius:999px;
+  }
+  .tag.cyan{color:#a8eeff; background:rgba(0,212,255,.09); border-color:rgba(0,212,255,.32)}
+  ul.feat{list-style:none; padding:0; margin:0; display:grid; gap:10px}
+  ul.feat li{position:relative; padding-left:24px; color:#D9CFE8; font-size:14.5px}
+  ul.feat li::before{
+    content:""; position:absolute; left:2px; top:7px; width:8px; height:8px; border-radius:50%;
+    background:linear-gradient(135deg, var(--pink), var(--cyan));
+    box-shadow:0 0 10px rgba(255,45,149,.55);
+  }
+  ul.feat li b{color:#fff; font-weight:700}
+
+  .shots{display:flex; gap:20px; justify-content:center; align-items:flex-start; flex-wrap:wrap}
+  .shots .phone{width:228px; flex:0 0 auto}
+  .shots .phone.wide{width:300px}
+  .shots .phone.small{width:188px}
+  .shots .phone .cap{font-size:11.5px; color:var(--muted); text-align:center; padding:8px 2px 4px}
+  .stack-land{display:flex; flex-direction:column; gap:16px; align-items:center}
+  .land-frame{
+    width:100%; max-width:520px; background:#141020; border:1px solid rgba(255,255,255,.14);
+    border-radius:20px; padding:6px; box-shadow:0 22px 46px rgba(0,0,0,.55);
+  }
+  .land-frame img{display:block; width:100%; border-radius:14px}
+  .land-frame .cap{font-size:11.5px; color:var(--muted); text-align:center; padding:8px 2px 4px}
+
+  /* perf cards */
+  .grid4{display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; margin-top:28px}
+  .mini{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px 20px 18px;
+  }
+  .mini .num{
+    width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
+    font-weight:900; font-size:14px; color:#fff; margin-bottom:14px;
+    background:linear-gradient(135deg, var(--pink), #8a3cff);
+    box-shadow:0 0 18px rgba(255,45,149,.35);
+  }
+  .mini:nth-child(2) .num{background:linear-gradient(135deg, #8a3cff, var(--cyan)); box-shadow:0 0 18px rgba(0,212,255,.3)}
+  .mini h4{margin:0 0 7px; font-size:16px; letter-spacing:-.2px}
+  .mini p{margin:0; color:var(--muted); font-size:13.5px}
+
+  /* about */
+  .about{
+    margin:64px 0 40px; padding:36px;
+    background:linear-gradient(140deg, rgba(255,45,149,.1), rgba(255,255,255,.04) 42%, rgba(0,212,255,.08));
+    border:1px solid var(--border); border-radius:26px;
+    display:grid; grid-template-columns:1.2fr .8fr; gap:36px; align-items:center;
+  }
+  .about h2{margin-top:6px}
+  .about p{color:#D2C7E2; margin:0 0 12px}
+  .specs{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .spec{background:rgba(10,6,18,.5); border:1px solid var(--border); border-radius:16px; padding:14px 16px}
+  .spec span{display:block; font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px}
+  .spec b{font-size:15px; font-weight:700}
+
+  footer{border-top:1px solid var(--border); padding:26px 0 40px; color:var(--muted); font-size:13px}
+  footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+  @media (max-width: 980px){
+    .hero .wrap, .feature, .about{grid-template-columns:1fr}
+    .collage{height:540px; margin-top:10px}
+    .grid4{grid-template-columns:1fr 1fr}
+    .feature.reverse .shots{order:2}
+    .top nav{display:none}
+  }
+  @media (max-width: 560px){
+    .wrap{padding:0 18px}
+    .grid4{grid-template-columns:1fr}
+    .collage .p1{width:220px}
+    .collage .p2, .collage .p3{width:170px}
+    .collage{height:500px}
+    .shots .phone{width:200px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">AJ</div>
+      AnimeJoy Client <small>Android</small>
+    </div>
+    <nav>
+      <a href="#features">Возможности</a>
+      <a href="#speed">Скорость</a>
+      <a href="#about">О приложении</a>
+    </nav>
+    <span class="pill pink">v1.92</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Kotlin · Jetpack Compose · Media3</span>
+      <h1>Всё аниме AnimeJoy <span class="grad">в одном приложении</span></h1>
+      <p class="lead">
+        Каталог с рейтингами AniList и Kitsu, облако из 50 жанров, подробные карточки
+        и встроенный плеер с гибкими жестами. Тёмный неоновый интерфейс, офлайн-загрузки
+        и мгновенный запуск за счёт кэша.
+      </p>
+      <div class="chips">
+        <span class="chip">Каталог с постраничной навигацией</span>
+        <span class="chip">Рейтинги AniList &amp; Kitsu</span>
+        <span class="chip">50 жанров и тегов</span>
+        <span class="chip">5 источников видео</span>
+        <span class="chip">Встроенный плеер</span>
+        <span class="chip">Избранное и прогресс</span>
+        <span class="chip">Офлайн-загрузки</span>
+        <span class="chip">5 тем оформления</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>4.8 МБ</b><span>размер APK</span></div>
+        <div class="stat"><b>50</b><span>жанров в облаке</span></div>
+        <div class="stat"><b>5</b><span>источников видео</span></div>
+        <div class="stat"><b>0.75–2×</b><span>скорость плеера</span></div>
+      </div>
+      <div class="cta-row">
+        <a class="cta" href="https://github.com/AlexLaletin/AnimeJoyClient/releases" target="_blank" rel="noopener">Скачать APK · GitHub Releases</a>
+        <a class="cta ghost" href="#features">Смотреть возможности</a>
+      </div>
+    </div>
+
+    <div class="collage">
+      <div class="glow"></div>
+      <div class="phone p2"><img src="preview/genres.jpg" alt="Облако жанров"></div>
+      <div class="phone p3"><img src="preview/anime.jpg" alt="Страница аниме"></div>
+      <div class="phone p1"><img src="preview/catalog.jpg" alt="Каталог аниме"></div>
+      <div class="land"><img src="preview/player.jpg" alt="Встроенный плеер"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="features">
+  <div class="wrap">
+    <span class="kicker">Возможности</span>
+    <h2>Главные фичи — на реальных экранах</h2>
+    <p class="sub">Все скриншоты сняты прямо в приложении версии 1.92.</p>
+
+    <!-- 1. Каталог -->
+    <div class="feature">
+      <div class="copy">
+        <span class="tag">Каталог</span>
+        <h3>Каталог, который не ждёт загрузки</h3>
+        <p>
+          Сетка постеров с бейджами статуса, счётчиком серий и оценкой прямо на карточке.
+          Прошлый список показывается сразу при запуске из дискового кэша, а свежие данные
+          догружаются молча в фоне — без прогресс-бара и сброса прокрутки.
+        </p>
+        <ul class="feat">
+          <li><b>Рейтинги AniList и Kitsu</b> на постерах: цвет бейджа зависит от оценки, загрузка в фоне.</li>
+          <li><b>Свайп для смены страниц</b>: влево — вперёд, вправо — назад (можно отключить).</li>
+          <li><b>Скелетон сетки</b> при первой загрузке вместо спиннера на весь экран.</li>
+          <li><b>Параллельная загрузка</b> блоков каталога и подгрузка следующего блока заранее.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <div class="phone wide"><img src="preview/catalog.jpg" alt="Каталог"><div class="cap">Каталог · стр. 1–3</div></div>
+      </div>
+    </div>
+
+    <!-- 2. Страница аниме -->
+    <div class="feature reverse">
+      <div class="shots">
+        <div class="phone wide"><img src="preview/anime.jpg" alt="Страница аниме"><div class="cap">Страница аниме · описание</div></div>
+      </div>
+      <div class="copy">
+        <span class="tag">Страница аниме</span>
+        <h3>Вся информация о тайтле — по полочкам</h3>
+        <p>
+          Постер, русское и оригинальное название, оценка AniList и кликабельные жанры.
+          Характеристики разложены отдельными полями, а описание вынесено в собственный блок —
+          никакой «простыни» из склеенного текста.
+        </p>
+        <ul class="feat">
+          <li><b>Информация полями</b>: сезон, страна, количество серий, дата выпуска, режиссёр, студия, возрастной рейтинг.</li>
+          <li><b>Жанры-ссылки</b> ведут на список тайтлов выбранного жанра.</li>
+          <li><b>Точные рейтинги</b>: сверка по всем формам названия и номеру сезона, ручной выбор рейтинга AniList.</li>
+          <li>Повторный вход открывает описание мгновенно из кэша, свежие данные доезжают следом.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3. Поиск и жанры -->
+    <div class="feature">
+      <div class="copy">
+        <span class="tag cyan">Поиск и жанры</span>
+        <h3>Поиск с историей и облако из 50 жанров</h3>
+        <p>
+          Строка поиска запоминает запросы, а под ней — вход в «Жанры и теги»: облако всех
+          жанров сайта, где размер чипа зависит от популярности, а рядом указан счётчик тайтлов.
+        </p>
+        <ul class="feat">
+          <li><b>Живой фильтр</b> «Найти жанр…» и кэш списка жанров на 30 минут.</li>
+          <li>Тап по жанру открывает знакомую сетку с догрузкой страниц; «назад» возвращает в облако, затем в поиск.</li>
+          <li>Дубли-теги с латиницей отфильтрованы — остаются только 50 чистых жанров.</li>
+          <li>Результаты поиска и жанры используют одну сетку карточек с рейтингами и прогрессом.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <div class="phone small"><img src="preview/search.jpg" alt="Поиск"><div class="cap">Поиск и история</div></div>
+        <div class="phone small"><img src="preview/genres.jpg" alt="Жанры"><div class="cap">Жанры и теги · 50</div></div>
+        <div class="phone small"><img src="preview/genre-list.jpg" alt="Жанр экшен"><div class="cap">Жанр «экшен»</div></div>
+      </div>
+    </div>
+
+    <!-- 4. Просмотр -->
+    <div class="feature reverse">
+      <div class="shots">
+        <div class="stack-land">
+          <div class="land-frame">
+            <img src="preview/player.jpg" alt="Встроенный плеер">
+            <div class="cap">Встроенный плеер · скорость, качество, ±10 с, замок</div>
+          </div>
+          <div class="shots">
+            <div class="phone small"><img src="preview/episodes.jpg" alt="Эпизоды"><div class="cap">Эпизоды и источники</div></div>
+            <div class="phone small"><img src="preview/quality.jpg" alt="Выбор качества"><div class="cap">Качество 1080p / 720p</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="copy">
+        <span class="tag">Просмотр</span>
+        <h3>Свой плеер и пять источников на выбор</h3>
+        <p>
+          Серии доступны через «Наш плеер», Kodik, AllVideo, VK и Dzen. Перед запуском
+          выбирается качество, а встроенный плеер на Media3 даёт полный контроль над просмотром.
+        </p>
+        <ul class="feat">
+          <li><b>Жесты как в большом плеере</b>: двойной тап — перемотка ±10 с, удержание — ускорение ×2, свайпы яркости и громкости.</li>
+          <li><b>Скорость 0.75–2×</b>, шаг перемотки 5/10/15/30 с, масштаб видео и ориентация экрана.</li>
+          <li><b>Продолжение с последнего места</b>, автозапуск и автопропуск заставок по таймкодам.</li>
+          <li>Картинка в картинке, замок управления, «не выключать экран», скрытие панели через 3–10 с.</li>
+          <li>Кэш качеств и озвучек Kodik, предзагрузка следующей серии — переключения без ожидания.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5. Избранное и загрузки -->
+    <div class="feature">
+      <div class="copy">
+        <span class="tag cyan">Библиотека</span>
+        <h3>Избранное, прогресс и загрузки офлайн</h3>
+        <p>
+          Сердечко в шапке страницы добавляет тайтл в избранное, а просмотренные серии
+          отмечаются автоматически: на карточке видно «10 из 11» и значок глаза.
+        </p>
+        <ul class="feat">
+          <li><b>Продолжить просмотр</b> — приложение помнит, на какой серии и секунде вы остановились.</li>
+          <li><b>Скачивание серий и сезонов</b> прямо из списка эпизодов, в том числе пакетно.</li>
+          <li>Своя папка загрузок (включая внешнюю) или внутренняя папка приложения.</li>
+          <li>Управление очередью в разделе «Загрузки»: пауза, продолжение, удаление, уведомления.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <div class="phone wide"><img src="preview/favorites.jpg" alt="Избранное"><div class="cap">Избранное с прогрессом</div></div>
+        <div class="phone small"><img src="preview/downloads.jpg" alt="Загрузки"><div class="cap">Раздел «Загрузки»</div></div>
+      </div>
+    </div>
+
+    <!-- 6. Темы и настройки -->
+    <div class="feature reverse">
+      <div class="shots">
+        <div class="phone small"><img src="preview/theme.jpg" alt="Темы"><div class="cap">5 тем оформления</div></div>
+        <div class="phone small"><img src="preview/settings.jpg" alt="Настройки"><div class="cap">Настройки</div></div>
+        <div class="phone small"><img src="preview/player-settings.jpg" alt="Настройки плеера"><div class="cap">Плеер: скорость и жесты</div></div>
+      </div>
+      <div class="copy">
+        <span class="tag">Оформление и настройки</span>
+        <h3>Пять тем и тонкая настройка под себя</h3>
+        <p>
+          Светлая тема, AMOLED-чёрная, «Пурпурный градиент», «Неон» и полностью кастомная
+          палитра Custom: цвет акцента, фона, поверхности, градиента и уровень яркости.
+        </p>
+        <ul class="feat">
+          <li><b>Темы</b>: Светлая, Тёмная (AMOLED), Пурпурный градиент, Custom, Неон.</li>
+          <li><b>Настройки плеера</b>: скорость по умолчанию, автопропуск заставок, шаг перемотки, масштаб, ориентация, полноэкранный режим.</li>
+          <li><b>Гибкое управление</b>: свайпы страниц каталога, показ рейтингов, папка загрузок.</li>
+          <li><b>Автообновление</b>: раздел «Обновление приложения» проверяет новые версии прямо из приложения.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="speed">
+  <div class="wrap">
+    <span class="kicker">Скорость</span>
+    <h2>Меньше подгрузок — больше просмотра</h2>
+    <p class="sub">Интерфейс никогда не ждёт сеть: если приложение уже что-то знает, оно показывает это сразу.</p>
+    <div class="grid4">
+      <div class="mini">
+        <div class="num">01</div>
+        <h4>Дисковый кэш</h4>
+        <p>Каталог, описание и список серий сохраняются на устройстве и открываются мгновенно при повторном входе.</p>
+      </div>
+      <div class="mini">
+        <div class="num">02</div>
+        <h4>Предзагрузка</h4>
+        <p>Блоки каталога грузятся параллельно, следующий блок и следующая серия прогреваются заранее.</p>
+      </div>
+      <div class="mini">
+        <div class="num">03</div>
+        <h4>Скелетоны</h4>
+        <p>Вместо блокирующего спиннера — структура будущего экрана; анимация ожидания включается только при долгой загрузке.</p>
+      </div>
+      <div class="mini">
+        <div class="num">04</div>
+        <h4>Кэш плеера</h4>
+        <p>Качества и озвучки Kodik запоминаются: смена серии или качества проходит без шага загрузки.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <span class="kicker">О приложении</span>
+        <h2>AnimeJoy Client 1.92</h2>
+        <p>
+          Неофициальный Android-клиент для каталога AnimeJoy: быстрый нативный интерфейс на
+          Kotlin и Jetpack Compose, собственный парсер сайта и встроенный видеоплеер Media3.
+          Обновления выходят на GitHub — готовый подписанный APK весит около 4.8 МБ.
+        </p>
+        <p>Репозиторий и релизы: <a href="https://github.com/AlexLaletin/AnimeJoyClient/releases" target="_blank" rel="noopener">github.com/AlexLaletin/AnimeJoyClient</a></p>
+      </div>
+      <div class="specs">
+        <div class="spec"><span>Платформа</span><b>Android 8.0+</b></div>
+        <div class="spec"><span>Стек</span><b>Kotlin · Compose · Media3</b></div>
+        <div class="spec"><span>Версия</span><b>1.92 (сборка 19200)</b></div>
+        <div class="spec"><span>Размер APK</span><b>≈ 4.8 МБ</b></div>
+        <div class="spec"><span>Интерфейс</span><b>5 тем, RU</b></div>
+        <div class="spec"><span>Рейтинги</span><b>AniList · Kitsu</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>AnimeJoy Client · превью приложения, v1.92</span>
+    <span>Скриншоты сняты в реальном приложении на Android-эмуляторе</span>
+  </div>
+</footer>
+
+</body>
+</html>
