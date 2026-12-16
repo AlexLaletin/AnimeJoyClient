@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="docs/preview/catalog.jpg" width="180" alt="Каталог">
-  <img src="docs/preview/anime.jpg" width="180" alt="Страница аниме">
-  <img src="docs/preview/player.jpg" width="470" alt="Встроенный плеер">
+  <img src="docs/preview/catalog.jpg" width="160" alt="Каталог">
+  <img src="docs/preview/anime.jpg" width="160" alt="Страница аниме">
+  <img src="docs/preview/player.jpg" width="450" alt="Встроенный плеер">
 </p>
 
 <h1 align="center">AnimeJoy Client</h1>
