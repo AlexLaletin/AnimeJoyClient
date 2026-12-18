@@ -221,6 +221,21 @@
     .collage{height:500px}
     .shots .phone{width:200px}
   }
+
+  /* changelog */
+  .news .rel .tag{text-transform:none}
+  html, body{overflow-x:clip}
+  .news{display:grid; gap:14px; margin-top:28px}
+  .news .rel{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px 22px}
+  .news .rel .head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+  .news .rel .head b{font-size:16px}
+  .news .rel .date{color:var(--muted); font-size:12.5px; margin-left:auto}
+  .news .rel h4{margin:6px 0 8px; font-size:15.5px; color:#fff}
+  .news .rel ul{margin:0; padding-left:20px; color:#CFC5DF; font-size:14px}
+  .news .rel li{margin:5px 0}
+  .news .rel p{margin:6px 0; color:#CFC5DF; font-size:14px}
+  .news code{background:rgba(255,255,255,.08); padding:1px 5px; border-radius:5px; font-size:12.5px}
+  .news .more{margin-top:16px; font-size:14px}
 </style>
 </head>
 <body>
@@ -233,10 +248,11 @@
     </div>
     <nav>
       <a href="#features">Возможности</a>
+      <a href="#news">Что нового</a>
       <a href="#speed">Скорость</a>
       <a href="#about">О приложении</a>
     </nav>
-    <span class="pill pink">v1.92</span>
+    <span class="pill pink" data-ver data-fallback="v1.109">v1.109</span>
   </div>
 </header>
 
@@ -247,27 +263,27 @@
       <h1>Всё аниме AnimeJoy <span class="grad">в одном приложении</span></h1>
       <p class="lead">
         Каталог с рейтингами AniList и Kitsu, облако из 50 жанров, подробные карточки
-        и встроенный плеер с гибкими жестами. Тёмный неоновый интерфейс, офлайн-загрузки
-        и мгновенный запуск за счёт кэша.
+        и встроенный плеер с гибкими жестами. Liquid Glass-панели, тёмный неоновый интерфейс,
+        офлайн-загрузки с докачкой и мгновенный запуск за счёт кэша.
       </p>
       <div class="chips">
-        <span class="chip">Каталог с постраничной навигацией</span>
+        <span class="chip">Каталог с Liquid Glass-панелями</span>
         <span class="chip">Рейтинги AniList &amp; Kitsu</span>
         <span class="chip">50 жанров и тегов</span>
         <span class="chip">5 источников видео</span>
-        <span class="chip">Встроенный плеер</span>
-        <span class="chip">Избранное и прогресс</span>
-        <span class="chip">Офлайн-загрузки</span>
+        <span class="chip">Обновлённый плеер Media3</span>
+        <span class="chip">Вход без браузера</span>
+        <span class="chip">Загрузки с докачкой</span>
         <span class="chip">5 тем оформления</span>
       </div>
       <div class="stats">
-        <div class="stat"><b>4.8 МБ</b><span>размер APK</span></div>
+        <div class="stat"><b data-apk-size>4,7 МБ</b><span>размер APK</span></div>
         <div class="stat"><b>50</b><span>жанров в облаке</span></div>
         <div class="stat"><b>5</b><span>источников видео</span></div>
         <div class="stat"><b>0.75–2×</b><span>скорость плеера</span></div>
       </div>
       <div class="cta-row">
-        <a class="cta" href="https://github.com/AlexLaletin/AnimeJoyClient/releases" target="_blank" rel="noopener">Скачать APK · GitHub Releases</a>
+        <a class="cta" data-latest-link href="https://github.com/AlexLaletin/AnimeJoyClient/releases/latest" target="_blank" rel="noopener">Скачать APK · последняя версия</a>
         <a class="cta ghost" href="#features">Смотреть возможности</a>
       </div>
     </div>
@@ -286,7 +302,7 @@
   <div class="wrap">
     <span class="kicker">Возможности</span>
     <h2>Главные фичи — на реальных экранах</h2>
-    <p class="sub">Все скриншоты сняты прямо в приложении версии 1.92.</p>
+    <p class="sub">Скриншоты сняты прямо в приложении. Актуальная версия — <b data-ver data-fallback="v1.109">v1.109</b>.</p>
 
     <!-- 1. Каталог -->
     <div class="feature">
@@ -299,10 +315,12 @@
           догружаются молча в фоне — без прогресс-бара и сброса прокрутки.
         </p>
         <ul class="feat">
-          <li><b>Рейтинги AniList и Kitsu</b> на постерах: цвет бейджа зависит от оценки, загрузка в фоне.</li>
+          <li><b>Liquid Glass внизу экрана</b>: строка пагинации и остров «Поиск · Избранное · Загрузки · Настройки» — тонированное стекло с настоящей AGSL-линзой: фон под панелями размывается и преломляется у кромок, постеры уходят под стекло.</li>
+          <li><b>Кнопки «Назад» и «Вперёд»</b> — тонированное стекло с собственной линзой, розово-фиолетовым градиентом и глянцевой обводкой.</li>
+          <li><b>Кнопка «В начало»</b> появляется с блока «Стр. 10–12» и возвращает сразу к первой странице.</li>
           <li><b>Свайп для смены страниц</b>: влево — вперёд, вправо — назад (можно отключить).</li>
-          <li><b>Скелетон сетки</b> при первой загрузке вместо спиннера на весь экран.</li>
-          <li><b>Параллельная загрузка</b> блоков каталога и подгрузка следующего блока заранее.</li>
+          <li><b>Рейтинги AniList и Kitsu</b> на постерах: цвет бейджа зависит от оценки, загрузка в фоне.</li>
+          <li><b>Скелетон сетки</b> при первой загрузке и параллельная загрузка блоков каталога.</li>
         </ul>
       </div>
       <div class="shots">
@@ -361,7 +379,7 @@
         <div class="stack-land">
           <div class="land-frame">
             <img src="preview/player.jpg" alt="Встроенный плеер">
-            <div class="cap">Встроенный плеер · скорость, качество, ±10 с, замок</div>
+            <div class="cap">Встроенный плеер · скорость, качество, субтитры, скриншот, Mute, замок</div>
           </div>
           <div class="shots">
             <div class="phone small"><img src="preview/episodes.jpg" alt="Эпизоды"><div class="cap">Эпизоды и источники</div></div>
@@ -377,11 +395,13 @@
           выбирается качество, а встроенный плеер на Media3 даёт полный контроль над просмотром.
         </p>
         <ul class="feat">
-          <li><b>Жесты как в большом плеере</b>: двойной тап — перемотка ±10 с, удержание — ускорение ×2, свайпы яркости и громкости.</li>
-          <li><b>Скорость 0.75–2×</b>, шаг перемотки 5/10/15/30 с, масштаб видео и ориентация экрана.</li>
-          <li><b>Продолжение с последнего места</b>, автозапуск и автопропуск заставок по таймкодам.</li>
-          <li>Картинка в картинке, замок управления, «не выключать экран», скрытие панели через 3–10 с.</li>
-          <li>Кэш качеств и озвучек Kodik, предзагрузка следующей серии — переключения без ожидания.</li>
+          <li><b>Обновлённый интерфейс плеера</b>: вместо сплошного затемнения — мягкие градиенты, шкала прогресса с буферизацией, метками опенингов/эндингов и пузырьком времени при перетаскивании.</li>
+          <li><b>Одна компактная нижняя строка</b>: таймкод слева, а скорость, качество, субтитры, скриншот, Mute и замок — единой группой в углу.</li>
+          <li><b>Жесты как в большом плеере</b>: двойной тап — перемотка ±10 с, удержание — ускорение ×2, свайпы яркости и громкости с вертикальным индикатором у края экрана.</li>
+          <li><b>Автояркость жестом</b>: если тянуть яркость до 0% и дальше, плеер включает системную автояркость с розовой отметкой «АВТО» на индикаторе; свайп вверх возвращает ручную регулировку.</li>
+          <li><b>Скорость 0.75–2×</b>, шаг перемотки 5/10/15/30 с, масштаб видео, ориентация, PiP, «не выключать экран».</li>
+          <li><b>Продолжение с последнего места</b>, автозапуск, автопропуск заставок; экран ошибки с кнопками «Повторить» и «Другое качество».</li>
+          <li><b>Кэш качеств и озвучек Kodik</b>, предзагрузка следующей серии — переключения без ожидания.</li>
         </ul>
       </div>
     </div>
@@ -397,9 +417,11 @@
         </p>
         <ul class="feat">
           <li><b>Продолжить просмотр</b> — приложение помнит, на какой серии и секунде вы остановились.</li>
-          <li><b>Скачивание серий и сезонов</b> прямо из списка эпизодов, в том числе пакетно.</li>
-          <li>Своя папка загрузок (включая внешнюю) или внутренняя папка приложения.</li>
-          <li>Управление очередью в разделе «Загрузки»: пауза, продолжение, удаление, уведомления.</li>
+          <li><b>Скачивание серий и сезонов</b> прямо из списка эпизодов, в том числе пакетно; своя папка загрузок или внутренняя папка приложения.</li>
+          <li><b>Пауза с докачкой</b>: одна кнопка «Пауза ⇄ Продолжить» в шапке, недокачанный файл остаётся на месте, и загрузка продолжается с того же места (для внутренней памяти).</li>
+          <li><b>Прогресс просмотра скачанного</b>: на карточке видно «Остановились на 12:34 из 24:00», а просмотренные помечаются «Просмотрено до конца».</li>
+          <li><b>Продолжить с места в диалоге «Как открыть файл?»</b> — встроенный плеер стартует с сохранённой секунды.</li>
+          <li><b>Сортировки</b>: серии «1 → N» / «N → 1» (сезоны не перемешиваются, 10 идёт после 2), тайтлы «По дате» / «А–Я» с корректным порядком кириллицы.</li>
         </ul>
       </div>
       <div class="shots">
@@ -408,13 +430,29 @@
       </div>
     </div>
 
-    <!-- 6. Темы и настройки -->
+    <!-- 6. Вход -->
     <div class="feature reverse">
       <div class="shots">
-        <div class="phone small"><img src="preview/theme.jpg" alt="Темы"><div class="cap">5 тем оформления</div></div>
-        <div class="phone small"><img src="preview/settings.jpg" alt="Настройки"><div class="cap">Настройки</div></div>
-        <div class="phone small"><img src="preview/player-settings.jpg" alt="Настройки плеера"><div class="cap">Плеер: скорость и жесты</div></div>
+        <div class="phone wide"><img src="preview/auth.jpg" alt="Экран входа"><div class="cap">Нативный экран входа</div></div>
       </div>
+      <div class="copy">
+        <span class="tag">Вход</span>
+        <h3>Вход без встроенного браузера</h3>
+        <p>
+          Логин и пароль вводятся на отдельном нативном экране в стиле приложения —
+          больше не нужно логиниться через встроенный браузер и отдельно жать на сайте «Я вошёл».
+        </p>
+        <ul class="feat">
+          <li><b>Пароль нигде не сохраняется</b> — на устройстве остаётся только cookie-сессия сайта.</li>
+          <li><b>Плавный zoom-through переход</b>: после успешного входа экран входа увеличивается, размывается и растворяется, а каталог проявляется под ним с мягкой розовой вспышкой.</li>
+          <li><b>Без мерцаний</b>: состояния каталога сменяются Crossfade 240 мс, слой входа остаётся прозрачным до следующего показа.</li>
+          <li>Запасной вариант — <b>«Открыть сайт в браузере»</b>, а повторный вход доступен из настроек («Войти / обновить сессию»).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 7. Темы и настройки -->
+    <div class="feature">
       <div class="copy">
         <span class="tag">Оформление и настройки</span>
         <h3>Пять тем и тонкая настройка под себя</h3>
@@ -426,10 +464,27 @@
           <li><b>Темы</b>: Светлая, Тёмная (AMOLED), Пурпурный градиент, Custom, Неон.</li>
           <li><b>Настройки плеера</b>: скорость по умолчанию, автопропуск заставок, шаг перемотки, масштаб, ориентация, полноэкранный режим.</li>
           <li><b>Гибкое управление</b>: свайпы страниц каталога, показ рейтингов, папка загрузок.</li>
-          <li><b>Автообновление</b>: раздел «Обновление приложения» проверяет новые версии прямо из приложения.</li>
+          <li><b>Автообновление</b>: раздел «Обновление приложения» показывает установленную версию и проверяет новые прямо из приложения.</li>
         </ul>
       </div>
+      <div class="shots">
+        <div class="phone small"><img src="preview/theme.jpg" alt="Темы"><div class="cap">5 тем оформления</div></div>
+        <div class="phone small"><img src="preview/settings.jpg" alt="Настройки"><div class="cap">Настройки</div></div>
+        <div class="phone small"><img src="preview/player-settings.jpg" alt="Настройки плеера"><div class="cap">Плеер: скорость и жесты</div></div>
+      </div>
     </div>
+  </div>
+</section>
+
+<section class="block" id="news">
+  <div class="wrap">
+    <span class="kicker">Что нового</span>
+    <h2>Последние обновления</h2>
+    <p class="sub">Список изменений подтягивается напрямую из GitHub Releases при открытии страницы.</p>
+    <div class="news" id="newsList">
+      <div class="rel"><div class="head"><b>Загрузка списка изменений…</b></div></div>
+    </div>
+    <p class="more"><a href="https://github.com/AlexLaletin/AnimeJoyClient/releases" target="_blank" rel="noopener">Все релизы на GitHub →</a></p>
   </div>
 </section>
 
@@ -468,19 +523,19 @@
     <div class="about">
       <div>
         <span class="kicker">О приложении</span>
-        <h2>AnimeJoy Client 1.92</h2>
+        <h2>AnimeJoy Client <span data-ver data-fallback="v1.109">v1.109</span></h2>
         <p>
           Неофициальный Android-клиент для каталога AnimeJoy: быстрый нативный интерфейс на
           Kotlin и Jetpack Compose, собственный парсер сайта и встроенный видеоплеер Media3.
-          Обновления выходят на GitHub — готовый подписанный APK весит около 4.8 МБ.
+          Обновления выходят на GitHub — готовый подписанный APK весит около <span data-apk-size>4,7 МБ</span>.
         </p>
         <p>Репозиторий и релизы: <a href="https://github.com/AlexLaletin/AnimeJoyClient/releases" target="_blank" rel="noopener">github.com/AlexLaletin/AnimeJoyClient</a></p>
       </div>
       <div class="specs">
         <div class="spec"><span>Платформа</span><b>Android 8.0+</b></div>
         <div class="spec"><span>Стек</span><b>Kotlin · Compose · Media3</b></div>
-        <div class="spec"><span>Версия</span><b>1.92 (сборка 19200)</b></div>
-        <div class="spec"><span>Размер APK</span><b>≈ 4.8 МБ</b></div>
+        <div class="spec"><span>Версия</span><b data-ver data-fallback="v1.109">v1.109</b></div>
+        <div class="spec"><span>Размер APK</span><b data-apk-size>4,7 МБ</b></div>
         <div class="spec"><span>Интерфейс</span><b>5 тем, RU</b></div>
         <div class="spec"><span>Рейтинги</span><b>AniList · Kitsu</b></div>
       </div>
@@ -490,10 +545,101 @@
 
 <footer>
   <div class="wrap">
-    <span>AnimeJoy Client · превью приложения, v1.92</span>
+    <span>AnimeJoy Client · превью приложения, <span data-ver data-fallback="v1.109">v1.109</span></span>
     <span>Скриншоты сняты в реальном приложении на Android-эмуляторе</span>
   </div>
 </footer>
+
+<script>
+(function(){
+  var REPO = "AlexLaletin/AnimeJoyClient";
+  var FALLBACK = { version: "1.109", sizeMb: 4.8 };
+
+  function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); }
+
+  function applyVersion(tag, sizeBytes){
+    var v = String(tag || "").replace(/^v/i, "").trim();
+    if(!v) return;
+    document.querySelectorAll("[data-ver]").forEach(function(el){
+      el.textContent = "v" + v;
+      el.setAttribute("data-fallback", "v" + v);
+    });
+    if(sizeBytes){
+      var mb = (sizeBytes / 1048576).toFixed(1).replace(".", ",") + " МБ";
+      document.querySelectorAll("[data-apk-size]").forEach(function(el){ el.textContent = mb; });
+    }
+  }
+
+  function mdToHtml(text){
+    var out = [], list = false;
+    String(text || "").split(/\r?\n/).forEach(function(raw){
+      var line = raw.trim();
+      if(!line){ if(list){ out.push("</ul>"); list = false; } return; }
+      line = esc(line)
+        .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      if(/^#{1,6}\s+/.test(line)){
+        if(list){ out.push("</ul>"); list = false; }
+        out.push("<h4>" + line.replace(/^#{1,6}\s+/, "") + "</h4>");
+      } else if(/^[-*]\s+/.test(line)){
+        if(!list){ out.push("<ul>"); list = true; }
+        out.push("<li>" + line.replace(/^[-*]\s+/, "") + "</li>");
+      } else {
+        if(list){ out.push("</ul>"); list = false; }
+        out.push("<p>" + line + "</p>");
+      }
+    });
+    if(list) out.push("</ul>");
+    return out.join("");
+  }
+
+  function fmtDate(iso){
+    try { return new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }); }
+    catch(e){ return ""; }
+  }
+
+  function renderNews(releases){
+    var box = document.getElementById("newsList");
+    if(!box || !releases || !releases.length) return;
+    box.innerHTML = releases.map(function(rel, idx){
+      var tag = String(rel.tag_name || rel.name || "").replace(/^v/i, "");
+      var title = String(rel.name || "").replace(/^AnimeJoyClient\s*/i, "").trim();
+      var body = mdToHtml(rel.body || "");
+      return '<div class="rel">' +
+        '<div class="head">' +
+          '<span class="tag' + (idx ? ' cyan' : '') + '">v' + esc(tag) + '</span>' +
+          (title && title !== tag ? '<b>' + esc(title) + '</b>' : (idx === 0 ? '<b>Последний релиз</b>' : '')) +
+          '<span class="date">' + esc(fmtDate(rel.published_at)) + '</span>' +
+        '</div>' + (body || '<p>Список изменений — на GitHub.</p>') +
+      '</div>';
+    }).join("");
+  }
+
+  function load(){
+    fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=6", { headers: { "Accept": "application/vnd.github+json" } })
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(list){
+        if(!Array.isArray(list) || !list.length) throw new Error("empty");
+        var latest = list.filter(function(r){ return !r.draft; })[0] || list[0];
+        var apk = (latest.assets || []).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
+        applyVersion(latest.tag_name || latest.name, apk ? apk.size : 0);
+        document.querySelectorAll("[data-latest-link]").forEach(function(a){
+          a.href = latest.html_url || a.href;
+        });
+        renderNews(list.filter(function(r){ return !r.draft; }));
+      })
+      .catch(function(){
+        // API недоступен или лимит запросов — оставляем версию из разметки (data-fallback)
+        applyVersion(FALLBACK.version, 0);
+        var box = document.getElementById("newsList");
+        if(box) box.innerHTML = '<div class="rel"><div class="head"><b>Список изменений доступен на GitHub Releases</b></div><p><a href="https://github.com/AlexLaletin/AnimeJoyClient/releases" target="_blank" rel="noopener">Открыть релизы →</a></p></div>';
+      });
+  }
+
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", load); else load();
+})();
+</script>
 
 </body>
 </html>
